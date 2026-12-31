@@ -6,6 +6,10 @@
 
 英文页：https://dxmwl.github.io/HearMe/?lang=en
 
+隐私政策：https://dxmwl.github.io/HearMe/privacy.html
+
+用户协议：https://dxmwl.github.io/HearMe/terms.html
+
 本地预览：
 
 ```bash

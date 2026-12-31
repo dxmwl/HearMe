@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>用户协议 — 听见我</title>
+  <meta name="description" content="听见我的用户协议。">
+  <link rel="icon" href="favicon.ico?v=1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png?v=1">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=1">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      var query = new URLSearchParams(location.search).get("lang");
+      var saved = null;
+      try { saved = localStorage.getItem("hearme-lang"); } catch (err) {}
+      var lang = (query === "en" || query === "zh") ? query : (saved === "en" || saved === "zh") ? saved : ((navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "zh");
+      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
+      document.documentElement.setAttribute("data-lang", lang);
+    })();
+  </script>
+</head>
+<body data-page="terms">
+  <nav class="nav">
+    <a class="brand" href="./" data-keep-lang>
+      <img src="assets/app-icon.png?v=2" alt="">
+      <span data-i18n="brand">听见我</span>
+    </a>
+    <div class="nav-links">
+      <a class="keep" href="./" data-keep-lang data-i18n="navHome">返回首页</a>
+      <button class="lang-toggle keep" id="lang-toggle" type="button">EN</button>
+    </div>
+  </nav>
+
+  <article class="legal">
+    <h1 data-i18n="termsHeading">用户协议</h1>
+    <p class="updated" data-i18n="termsUpdated">更新日期：2026 年 12 月 31 日 · 开发者：常利兵</p>
+    <p class="lead" data-i18n="termsLead">使用听见我前，请阅读本协议。继续使用，即表示你理解并接受这些约定。</p>
+
+    <h2 data-i18n="termsServiceTitle">服务内容</h2>
+    <p data-i18n="termsService1">听见我是一款沟通辅助工具，帮助有言语、听力或沟通障碍的人表达自己、听懂对方。核心沟通功能可离线使用。</p>
+    <p data-i18n="termsService2">本 App 不是医疗器械，也不能替代专业诊断、治疗或紧急救援。</p>
+
+    <h2 data-i18n="termsUseTitle">使用约定</h2>
+    <p data-i18n="termsUse1">你可以用本 App 输入、保存和朗读自己的沟通内容。请不要用它从事违法或侵害他人权益的行为。</p>
+    <p data-i18n="termsUse2">紧急求助只会全屏显示求助内容，并以最大音量循环朗读，不会拨打电话。真正的紧急情况请拨打当地紧急电话。</p>
+
+    <h2 data-i18n="termsPrivacyTitle">隐私</h2>
+    <p data-i18n="termsPrivacy1">沟通内容只保存在你的手机里。使用统计和崩溃监控仅在你同意隐私政策后开启。详细说明见隐私政策。</p>
+    <p><a href="privacy.html#policy" data-keep-lang data-i18n="footPolicy">隐私政策</a></p>
+
+    <h2 data-i18n="termsContactTitle">联系我们</h2>
+    <p data-i18n="termsContact1">如果对本协议有任何疑问，请通过微信 dxmcpjl 或邮箱 3214341986@qq.com 联系开发者常利兵。</p>
+    <a class="back" href="./" data-keep-lang data-i18n="backHome">← 返回首页</a>
+  </article>
+
+  <script src="assets/i18n.js"></script>
+</body>
+</html>
