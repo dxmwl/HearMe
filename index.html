@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>听见我 — 离线 AAC 辅助沟通</title>
+  <meta name="description" content="听见我帮助有言语、听力或沟通障碍的人表达自己、听懂对方。输入朗读、常用语、图片卡片和听对方大字，一套离线工具就够。仅支持 iPhone。">
+  <link rel="icon" href="favicon.ico?v=1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png?v=1">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=1">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      var query = new URLSearchParams(location.search).get("lang");
+      var saved = null;
+      try { saved = localStorage.getItem("hearme-lang"); } catch (err) {}
+      var lang = (query === "en" || query === "zh") ? query : (saved === "en" || saved === "zh") ? saved : ((navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "zh");
+      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
+      document.documentElement.setAttribute("data-lang", lang);
+    })();
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="./" data-keep-lang>
+      <img src="assets/app-icon.png" alt="">
+      <span data-i18n="brand">听见我</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features" data-i18n="navFeatures">功能</a>
+      <a class="keep" href="#download" data-i18n="navDownload">下载</a>
+      <a class="keep" href="privacy.html" data-keep-lang data-i18n="navPrivacy">隐私与支持</a>
+      <button class="lang-toggle keep" id="lang-toggle" type="button">EN</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="app-badge">
+      <img src="assets/app-icon.png" alt="听见我图标" data-i18n-alt="iconAlt">
+    </div>
+    <h1 data-i18n="brand">听见我</h1>
+    <p class="tagline" data-i18n="tagline">想说的话，点一下就能被听见</p>
+    <p class="sub" data-i18n="heroSub">输入朗读、常用语、图片卡片和听对方大字。完全离线，打开就能用。</p>
+    <div class="cta-row" id="download">
+      <a class="cta" href="https://apps.apple.com/cn/app/id6842295163" data-i18n="ctaIos">App Store 下载</a>
+      <a class="cta-ghost" href="#features" data-i18n="ctaFeatures">看看怎么用</a>
+    </div>
+    <span class="cta-note" data-i18n="shotNote">以下画面来自应用截图，界面以实际版本为准。</span>
+    <div class="hero-shots" aria-hidden="true">
+      <div class="phone"><img src="assets/shots/phrases.jpg" alt="" data-shot="phrases"></div>
+      <div class="phone"><img src="assets/shots/speak.jpg" alt="" data-shot="speak"></div>
+      <div class="phone"><img src="assets/shots/listen.jpg" alt="" data-shot="listen"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="feature" id="speak">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="speakKicker">01 · 说话</p>
+        <h2 data-i18n="speakTitle">想说什么，一键朗读。</h2>
+        <p class="lede" data-i18n="speakLede">输入文字后点「朗读」，手机会替你说出来。朗读时逐词高亮，也可用大字展示给对方看。</p>
+        <div class="media-row">
+          <div class="shot">
+            <div class="phone"><img src="assets/shots/speak.jpg" alt="说话页：输入文字后可朗读或大字展示" data-shot="speak" data-i18n-alt="speakAlt"></div>
+            <p class="cap" data-i18n="speakCap">说话页：输入、联想常用说法，再朗读或大字展示</p>
+          </div>
+          <div class="steps">
+            <h3 data-i18n="speakStepsTitle">打开就能说</h3>
+            <ol>
+              <li data-i18n="speakStep1">进入「说话」，输入想说的话；</li>
+              <li data-i18n="speakStep2">点「朗读」，或改用「大字展示」；</li>
+              <li data-i18n="speakStep3">输入时会联想说过的话和常用语，少打字更快开口。</li>
+            </ol>
+            <div class="fact-chips">
+              <span data-i18n="speakChip1">逐词高亮</span>
+              <span data-i18n="speakChip2">大字展示</span>
+              <span data-i18n="speakChip3">输入联想</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature alt flip" id="phrases">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="phrasesKicker">02 · 常用语</p>
+        <h2 data-i18n="phrasesTitle">常用语点一下，就替你说出来。</h2>
+        <p class="lede" data-i18n="phrasesLede">日常、就医、购物、出行、情绪等分类句子已经备好。高频需求可以置顶，场景模板也能整组加入。</p>
+        <div class="media-row">
+          <div class="shot">
+            <div class="phone"><img src="assets/shots/phrases.jpg" alt="常用语列表，含紧急求助入口和分类句子" data-shot="phrases" data-i18n-alt="phrasesAlt"></div>
+            <p class="cap" data-i18n="phrasesCap">常用语：分类、收藏，点一下就播报</p>
+          </div>
+          <div class="steps">
+            <h3 data-i18n="phrasesStepsTitle">把高频句子放在手边</h3>
+            <ol>
+              <li data-i18n="phrasesStep1">按分类浏览，或从收藏里找常用句子；</li>
+              <li data-i18n="phrasesStep2">点一条即可播报，需要时再编辑、排序；</li>
+              <li data-i18n="phrasesStep3">用场景模板整组加入就医、购物等句子。</li>
+            </ol>
+            <div class="fact-chips">
+              <span data-i18n="phrasesChip1">分类收藏</span>
+              <span data-i18n="phrasesChip2">一键播报</span>
+              <span data-i18n="phrasesChip3">场景模板</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="cards">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="cardsKicker">03 · 图片卡片</p>
+        <h2 data-i18n="cardsTitle">点图片，替你说话。</h2>
+        <p class="lede" data-i18n="cardsLede">图片加文字，点一下就发声。家人、食物、地点都可以做成自己的卡片，表达更贴近生活。</p>
+        <div class="media-row">
+          <div class="shot">
+            <div class="phone"><img src="assets/shots/cards.jpg" alt="图片卡片网格，点卡片即可说话" data-shot="cards" data-i18n-alt="cardsAlt"></div>
+            <p class="cap" data-i18n="cardsCap">图片卡片：分类清楚，点击即说</p>
+          </div>
+          <div class="steps">
+            <h3 data-i18n="cardsStepsTitle">从图卡到开口</h3>
+            <ol>
+              <li data-i18n="cardsStep1">打开「卡片」，按分类找到要说的内容；</li>
+              <li data-i18n="cardsStep2">点一张卡片，立刻朗读对应文字；</li>
+              <li data-i18n="cardsStep3">需要时拍照或从相册制作自己的卡片。</li>
+            </ol>
+            <div class="fact-chips">
+              <span data-i18n="cardsChip1">点击即说</span>
+              <span data-i18n="cardsChip2">分类清晰</span>
+              <span data-i18n="cardsChip3">可自制卡片</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature alt flip" id="compose">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="composeKicker">04 · 拼句</p>
+        <h2 data-i18n="composeTitle">选几张卡片，组成一句话。</h2>
+        <p class="lede" data-i18n="composeLede">在拼句模式里依次点选卡片，组成完整句子后再朗读。选错了可以删掉重来。</p>
+        <div class="media-row">
+          <div class="shot">
+            <div class="phone"><img src="assets/shots/compose.jpg" alt="拼句模式：已选卡片组成句子并可朗读" data-shot="compose" data-i18n-alt="composeAlt"></div>
+            <p class="cap" data-i18n="composeCap">拼句：选卡片、组成句子，再一键朗读</p>
+          </div>
+          <div class="steps">
+            <h3 data-i18n="composeStepsTitle">拼完再开口</h3>
+            <ol>
+              <li data-i18n="composeStep1">在卡片页切换到「拼句」；</li>
+              <li data-i18n="composeStep2">依次点选要说的卡片，组成句子；</li>
+              <li data-i18n="composeStep3">确认后点「朗读」，或清除后重选。</li>
+            </ol>
+            <div class="fact-chips">
+              <span data-i18n="composeChip1">自由拼句</span>
+              <span data-i18n="composeChip2">可清除重来</span>
+              <span data-i18n="composeChip3">一键朗读</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="listen">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="listenKicker">05 · 听对方</p>
+        <h2 data-i18n="listenTitle">对方说话，变成大字给你看。</h2>
+        <p class="lede" data-i18n="listenLede">把对方说的话转成大字显示。识别在手机本地完成，适合听不清、环境吵，或需要看见对话的时候。</p>
+        <div class="media-row">
+          <div class="shot">
+            <div class="phone"><img src="assets/shots/listen.jpg" alt="听对方页面，点开始聆听后把对方的话变成文字" data-shot="listen" data-i18n-alt="listenAlt"></div>
+            <p class="cap" data-i18n="listenCap">听对方：本机识别，结果用大字显示</p>
+          </div>
+          <div class="steps">
+            <h3 data-i18n="listenStepsTitle">从说话到看见</h3>
+            <ol>
+              <li data-i18n="listenStep1">打开「听对方」，允许麦克风和语音识别；</li>
+              <li data-i18n="listenStep2">点「开始聆听」，对着对方说话的方向；</li>
+              <li data-i18n="listenStep3">识别结果会以大字显示，方便对坐阅读。</li>
+            </ol>
+            <div class="fact-chips">
+              <span data-i18n="listenChip1">大字显示</span>
+              <span data-i18n="listenChip2">本机识别</span>
+              <span data-i18n="listenChip3">一点就听</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature alt flip" id="emergency">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="emKicker">06 · 紧急求助</p>
+        <h2 data-i18n="emTitle">紧急时刻，全屏大声求助。</h2>
+        <p class="lede" data-i18n="emLede">紧急求助会全屏显示求助内容，并以最大音量循环朗读，方便引起周围注意。它只负责提醒，真正的紧急情况请拨打当地紧急电话。</p>
+        <div class="media-row">
+          <div class="shot">
+            <div class="phone"><img src="assets/shots/emergency.jpg" alt="紧急求助全屏页，大声循环播报求助内容" data-shot="emergency" data-i18n-alt="emAlt"></div>
+            <p class="cap" data-i18n="emCap">紧急求助：全屏醒目，内容可以改</p>
+          </div>
+          <div class="steps">
+            <h3 data-i18n="emStepsTitle">需要时立刻打开</h3>
+            <ol>
+              <li data-i18n="emStep1">在常用语页点红色「紧急求助」；</li>
+              <li data-i18n="emStep2">全屏显示求助文字，并循环大声朗读；</li>
+              <li data-i18n="emStep3">可先改好求助内容，结束后点「停止求助」。</li>
+            </ol>
+            <div class="fact-chips">
+              <span data-i18n="emChip1">全屏醒目</span>
+              <span data-i18n="emChip2">循环朗读</span>
+              <span data-i18n="emChip3">内容可改</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools" id="features">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="moreKicker">07 · 更多能力</p>
+        <h2 data-i18n="moreTitle">日常沟通需要的，尽量放在一起。</h2>
+        <p class="lede" data-i18n="moreLede">除了上面这些，还有选择板、日程、朗读设置和本机备份。具体以应用内界面为准。</p>
+        <div class="tool-grid">
+          <article class="tool-card reveal reveal-delay-1">
+            <h3 data-i18n="boardTitle">选择板</h3>
+            <p data-i18n="boardDesc">格子位置固定，更好按。适合想要、感觉、回应和不舒服等快速表达。</p>
+          </article>
+          <article class="tool-card reveal reveal-delay-2">
+            <h3 data-i18n="scheduleTitle">今日日程</h3>
+            <p data-i18n="scheduleDesc">用图片展示每天的安排，方便提前知道下一件事。</p>
+          </article>
+          <article class="tool-card reveal reveal-delay-3">
+            <h3 data-i18n="voiceTitle">朗读与显示</h3>
+            <p data-i18n="voiceDesc">可调朗读声音、语速、音调、音量，也可改文字大小与配色。</p>
+          </article>
+          <article class="tool-card reveal reveal-delay-1">
+            <h3 data-i18n="langTitle">简繁英切换</h3>
+            <p data-i18n="langDesc">界面、内置常用语和卡片可跟随简体中文、繁体中文或 English。</p>
+          </article>
+          <article class="tool-card reveal reveal-delay-2">
+            <h3 data-i18n="backupTitle">本机备份</h3>
+            <p data-i18n="backupDesc">常用语、卡片和设置可导出备份。换机前导出，新机再导入。</p>
+          </article>
+          <article class="tool-card reveal reveal-delay-3">
+            <h3 data-i18n="careTitle">照护者一起用</h3>
+            <p data-i18n="careDesc">家人或老师可协助添加句子和卡片，把高频需求放在最前面。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="platforms" id="audience">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="whoKicker">08 · 适合谁用</p>
+        <h2 data-i18n="whoTitle">帮我说，也能帮我听。</h2>
+        <p class="lede" data-i18n="whoLede">目前仅支持 iPhone，系统需 iOS 15.0 及以上。医院、家里和路上都可以打开使用。</p>
+        <div class="platform-grid">
+          <article class="platform-card">
+            <h3 data-i18n="selfTitle">本人使用</h3>
+            <p data-i18n="selfDesc">失语、构音、听障、自闭症谱系、中风术后或临时失声时，用来表达和看清对方的话。</p>
+          </article>
+          <article class="platform-card">
+            <h3 data-i18n="helperTitle">照护者协助</h3>
+            <p data-i18n="helperDesc">家人、老师可一起整理常用语和卡片，先放 8–12 条最高频句子。</p>
+          </article>
+          <article class="platform-card">
+            <h3 data-i18n="sceneTitle">日常场景</h3>
+            <p data-i18n="sceneDesc">就医问诊、家庭沟通、购物点餐、出行问路，以及需要安静示意的场合。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-band" id="privacy">
+      <div class="wrap reveal">
+        <p class="kicker" data-i18n="privacyKicker">使用前可以先看这些</p>
+        <h2 data-i18n="privacyTitle">沟通内容，只留在这部手机里。</h2>
+        <p class="lede" data-i18n="privacyLede">无需账号，核心沟通可离线使用。麦克风、语音识别、相机和相册只在对应功能里申请。</p>
+        <div class="pillars">
+          <div class="pillar">
+            <h3 data-i18n="localTitle">完全离线</h3>
+            <p data-i18n="localDesc">朗读、常用语、卡片和选择板都可离线使用。内容保存在本机，也不会收集个人数据。</p>
+          </div>
+          <div class="pillar">
+            <h3 data-i18n="permissionTitle">按需授权</h3>
+            <p data-i18n="permissionDesc">麦克风和语音识别只用于「听对方」；相机和相册只用于制作图片卡片。</p>
+          </div>
+          <div class="pillar">
+            <h3 data-i18n="freeTitle">免费、无广告</h3>
+            <p data-i18n="freeDesc">核心表达能力可直接使用。应用内无广告，也无第三方追踪。</p>
+          </div>
+        </div>
+        <a class="more" href="privacy.html" data-keep-lang data-i18n="privacyMore">查看隐私说明与联系方式 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="privacy.html" data-keep-lang data-i18n="footPrivacy">隐私与支持</a>
+        <a href="privacy.html#policy" data-keep-lang data-i18n="footPolicy">隐私政策</a>
+        <a href="https://apps.apple.com/cn/app/id6842295163" data-i18n="footStore">App Store</a>
+        <a href="mailto:3214341986@qq.com" data-i18n="footEmail">联系邮箱</a>
+      </div>
+      <p class="license" data-i18n="footWechat">客服微信：dxmcpjl。工作日一般会在 1–2 个工作日内回复。</p>
+      <p class="license">Copyright © 2026　常利兵</p>
+      <p class="license" data-i18n="footNote">听见我是一款离线 AAC 辅助沟通工具。页面截图来自应用素材，实际功能以安装版本为准。</p>
+    </div>
+  </footer>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
